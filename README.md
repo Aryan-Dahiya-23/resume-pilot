@@ -226,6 +226,8 @@ erDiagram
 
 ## 🚀 Getting Started
 
+For a first upload and help diagnosing background jobs, see [Verify a resume review](docs/first-review.md).
+
 ### Prerequisites
 
 Ensure you have the following installed on your machine:
@@ -247,25 +249,22 @@ Ensure you have the following installed on your machine:
    cd resume-pilot
    ```
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+2. **Configure the local environment** before installation. The postinstall script generates the Prisma client.
 
-3. **Configure environment variables:**
    ```bash
    cp .env.example .env
    ```
-   Fill in your API credentials in `.env` (refer to the [Environment Variables](#environment-variables) section below).
 
-4. **Initialize the Database with Prisma:**
+   Fill in the values below. Use a development database, create a private Supabase Storage bucket named `resumes` (or set `SUPABASE_STORAGE_BUCKET`), and switch `INNGEST_DEV` from `0` to `1` for local jobs.
+
+3. **Install dependencies and sync the current schema** to a fresh development database.
+
    ```bash
-   # Push schema to PostgreSQL
+   npm ci
    npx prisma db push
-
-   # Generate Prisma Client
-   npm run prisma:generate
    ```
+
+   The checked-in migration creates only the User table. Use the full schema for a fresh local database. Prisma CLI uses `DIRECT_URL` when supplied. Check that it points to the same database as `DATABASE_URL`.
 
 ---
 
@@ -376,6 +375,7 @@ ai-resume-reviewerp/
 
 | Command | Description |
 |---|---|
+| `npm test` | Runs the review pipeline tests with Node’s test runner |
 | `npm run dev` | Starts the Next.js development server at `http://localhost:3000` |
 | `npm run build` | Builds the production bundle |
 | `npm run start` | Runs the production build server |
